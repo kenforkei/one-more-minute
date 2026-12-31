@@ -76,14 +76,14 @@ html, body {
 
 #chapter-banner {
   position: fixed;
-  top: 19%;
+  top: 10%;
   left: 50%;
   transform: translateX(-50%) translateY(8px);
   text-align: center;
   pointer-events: none;
   opacity: 0;
   z-index: 22;
-  transition: opacity 0.65s ease, transform 0.65s ease;
+  transition: opacity 0.6s ease, transform 0.6s ease;
 }
 #chapter-banner.show {
   opacity: 1;
@@ -319,29 +319,33 @@ html, body {
 }
 
 .title-hint {
-  margin-top: 18px;
+  margin-top: 16px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(9, 14, 27, 0.58);
   font-size: 0.78rem;
-  color: rgba(255, 244, 228, 0.55);
+  color: rgba(255, 244, 228, 0.78);
   letter-spacing: 0.04em;
 }
 
 .title-note {
-  margin-top: 14px;
+  margin-top: 12px;
   font-family: var(--hand);
-  font-size: 1.25rem;
-  color: rgba(255, 224, 178, 0.52);
+  font-size: 1.22rem;
+  color: rgba(255, 224, 178, 0.7);
   transform: rotate(-1.5deg);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
 }
 
 .title-brand {
   position: fixed;
-  bottom: 16px;
+  bottom: 10px;
   left: 50%;
   transform: translateX(-50%);
   font-family: var(--sans);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   letter-spacing: 0.16em;
-  color: rgba(255, 244, 228, 0.36);
+  color: rgba(255, 244, 228, 0.42);
 }
 
 .menu-brand {
@@ -919,5 +923,83 @@ html, body {
   #dialogue-bar {
     bottom: 12px;
     padding: 11px 15px 10px;
+  }
+}
+
+/* compact landscape phones */
+@media (max-height: 540px) {
+  #hud {
+    padding: 10px 16px;
+  }
+  .title-sub {
+    margin-bottom: 18px;
+    font-size: 0.9rem;
+  }
+  .title-hint {
+    margin-top: 11px;
+    font-size: 0.72rem;
+  }
+  .title-note {
+    margin-top: 7px;
+    font-size: 1.08rem;
+  }
+  .title-brand {
+    bottom: 6px;
+    font-size: 0.66rem;
+  }
+  #dialogue-bar {
+    bottom: 10px;
+    padding: 8px 16px 7px;
+    border-radius: 14px;
+  }
+  .dialogue-text {
+    font-size: 1rem;
+    line-height: 1.28;
+    min-height: 1.28em;
+  }
+  .dialogue-next {
+    margin-top: 2px;
+    font-size: 0.68rem;
+  }
+  #objective-pill {
+    bottom: 10px;
+    padding: 6px 14px;
+    font-size: 0.76rem;
+  }
+  #chapter-banner .cb-title {
+    font-size: 1.65rem;
+  }
+  .modal-card:not(.letter-card) {
+    padding: 16px 20px 14px;
+    max-height: calc(100vh - 24px);
+  }
+  .modal-card:not(.letter-card) .modal-title {
+    font-size: 1.32rem;
+    margin-bottom: 6px;
+  }
+  .modal-card:not(.letter-card) .menu-section {
+    margin-bottom: 10px;
+  }
+  .modal-card:not(.letter-card) .ch-jump {
+    padding: 6px 10px;
+    font-size: 0.76rem;
+  }
+  .modal-card:not(.letter-card) .menu-brand {
+    margin-top: 8px;
+  }
+  .modal-card:not(.letter-card) .soft-btn {
+    padding: 6px 14px;
+    font-size: 0.78rem;
+  }
+  .modal-card:not(.letter-card) .primary-btn {
+    padding: 9px 24px;
+    font-size: 1.05rem;
+  }
+  .symbol-grid {
+    gap: 5px;
+    margin-bottom: 10px;
+  }
+  .symbol-row {
+    padding: 5px 10px;
   }
 }
