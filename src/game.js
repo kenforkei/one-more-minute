@@ -38,6 +38,9 @@
   }
   const grainPattern = ctx.createPattern(grainCanvas, "repeat");
 
+  const isTouch = ("ontouchstart" in window) || navigator.maxTouchPoints > 0;
+  const verb = isTouch ? "Tap" : "Click";
+
   const state = {
     started: false,
     chapter: 0,
@@ -127,8 +130,8 @@
   const sparks = [];
   let burstTimer = 0;
 
-  const stars = Array.from({ length: 115 }, () => ({
-    x: Math.random() * (VW + 120) - 60,
+  const stars = Array.from({ length: 135 }, () => ({
+    x: Math.random() * (VW + 560) - 280,
     y: Math.random() * 410,
     r: 0.7 + Math.random() * 2.0,
     p: Math.random() * Math.PI * 2,
@@ -169,15 +172,15 @@
     winIdx: Math.floor(Math.random() * 3)
   }));
 
-  const farSkyline = Array.from({ length: 22 }, (_, i) => ({
-    bx: i * 68 - 90,
+  const farSkyline = Array.from({ length: 28 }, (_, i) => ({
+    bx: i * 68 - 280,
     bw: 56 + (i * 23 % 44),
     bh: 110 + ((i * 59) % 165)
   }));
   const skylineWindows = [];
-  for (let b = 0; b < 20; b++) {
+  for (let b = 0; b < 26; b++) {
     const bw = 54 + (b * 19 % 58);
-    const bx = b * 72 - 70;
+    const bx = b * 72 - 260;
     const bh = 120 + ((b * 73) % 190);
     const cols = Math.floor((bw - 14) / 14);
     const rows = Math.floor((bh - 20) / 18);
@@ -295,7 +298,7 @@
     g.addColorStop(0.58, mid);
     g.addColorStop(1, bot);
     ctx.fillStyle = g;
-    ctx.fillRect(-260, -200, VW + 520, VH + 400);
+    ctx.fillRect(-420, -240, VW + 840, VH + 480);
   }
 
   function drawStars(alpha = 1) {
@@ -900,11 +903,11 @@
     } else if (ch === 3) {
       const l = state.ch3.lanterns.filter(v => v.collected).length;
       if (!state.ch3.dawnActive) {
-        msg = `Glide the boat to gather lanterns (${l}/5) • Click the pier bench to stay till sunrise`;
+        msg = `Glide the boat to gather lanterns (${l}/5) • ${verb} the pier bench to stay till sunrise`;
       } else if (!state.ch3.dawnDone) {
         msg = "Watching the sky turn from 2:00 AM to 7:00 AM...";
       } else {
-        msg = "Click the pier path to visit the flower shop";
+        msg = `${verb} the pier path to visit the flower shop`;
       }
     } else if (ch === 4) {
       if (!state.ch4.bloomed) {
@@ -1007,7 +1010,7 @@
     if (ch === 1) {
       return [
         { id: "ticket", x: 300, y: 494, r: 44, label: "Abandoned Ticket", done: state.ch1.ticket, color: "#ffd8a0" },
-        { id: "board", x: 560, y: 266, r: 62, label: "Departure Board", done: state.ch1.board, color: "#7ed4cb" },
+        { id: "board", x: 560, y: 344, r: 78, label: "Departure Board", done: state.ch1.board, color: "#7ed4cb" },
         { id: "stamp", x: 830, y: 468, r: 46, label: "Brass Punch", done: state.ch1.stamp, color: "#ffd8a0" },
         { id: "gate", x: 1090, y: 420, r: 58, label: state.ch1.unlocked ? "Enter Chez Nous ›" : "Platform Gate Dial", done: false, color: state.ch1.unlocked ? "#7ed4cb" : "#f4b973" }
       ];
@@ -1032,9 +1035,9 @@
     if (ch === 4) {
       return [
         { id: "japan", x: 135, y: 410, r: 48, label: "Lantern Lane", done: state.ch4.japanSeen, color: "#eab4c6" },
-        { id: "pane0", x: 420, y: 270, r: 42, label: "Glass I", done: state.ch4.panes[0] === 0, color: "#7ed4cb" },
-        { id: "pane1", x: 560, y: 235, r: 42, label: "Glass II", done: state.ch4.panes[1] === 1, color: "#ffd8a0" },
-        { id: "pane2", x: 700, y: 270, r: 42, label: "Glass III", done: state.ch4.panes[2] === 2, color: "#c99bff" },
+        { id: "pane0", x: 420, y: 270, r: 46, label: "Glass I", done: state.ch4.panes[0] === 0, color: "#7ed4cb", hideMarker: true },
+        { id: "pane1", x: 560, y: 235, r: 46, label: "Glass II", done: state.ch4.panes[1] === 1, color: "#ffd8a0", hideMarker: true },
+        { id: "pane2", x: 700, y: 270, r: 46, label: "Glass III", done: state.ch4.panes[2] === 2, color: "#c99bff", hideMarker: true },
         { id: "rose", x: 560, y: 472, r: 48, label: state.ch4.bloomed ? "Take Purple Rose" : "Sleeping Bud", done: state.ch4.hasRose, color: "#c99bff" },
         { id: "phone", x: 870, y: 468, r: 42, label: state.ch4.phoneRinging ? "Answer Phone!" : "Rotary Phone", done: state.ch4.phoneAnswered, color: state.ch4.phoneRinging ? "#ffd8a0" : "#e59ab2" },
         { id: "vinyl", x: 1015, y: 455, r: 42, label: "Vinyl Corner", done: state.ch4.vinylsSeen.every(Boolean), color: "#b888e6" },
@@ -1845,9 +1848,10 @@
           state.dlg.shownChars = next;
           dialogueText.textContent = line.slice(0, next);
         }
-        dialogueNext.textContent = "Click to finish ›";
+        dialogueNext.textContent = `${verb} to finish ›`;
       } else {
-        dialogueNext.textContent = state.dlg.index < state.dlg.lines.length - 1 ? "Click to continue ›" : "Click to close ✓";
+        const dLabel = state.dlg.index < state.dlg.lines.length - 1 ? `${verb.toLowerCase()} to continue ›` : `${verb.toLowerCase()} to close`;
+        dialogueNext.textContent = dLabel;
       }
     }
 
@@ -2086,19 +2090,16 @@
     drawStars(0.95);
     drawGemini(-20, -10, 0.35);
     drawMoon(980, 155, 44);
-    drawSkyline(0.32, 120);
-
-    ctx.save();
+    // subtle skyline tower shadow below text
     ctx.fillStyle = "#0e1526";
-    ctx.fillRect(585, 290, 110, 440);
+    ctx.fillRect(585, 515, 110, 220);
     ctx.beginPath();
-    ctx.moveTo(575, 290);
-    ctx.lineTo(640, 205);
-    ctx.lineTo(705, 290);
+    ctx.moveTo(575, 515);
+    ctx.lineTo(640, 445);
+    ctx.lineTo(705, 515);
     ctx.closePath();
     ctx.fill();
-    drawClockFace(640, 345, 34, "11", "59", false);
-    ctx.restore();
+    drawSkyline(0.32, 120);
 
     for (let i = 0; i < 7; i++) {
       const lx = 120 + i * 180 + Math.sin(state.time * 0.7 + i) * 28;
@@ -2118,12 +2119,12 @@
 
     // Vintage arched roof + trusses
     ctx.fillStyle = "#11192a";
-    ctx.fillRect(-120, 0, VW + 240, 108);
+    ctx.fillRect(-360, 0, VW + 720, 108);
     ctx.strokeStyle = "rgba(244, 185, 115, 0.25)";
     ctx.lineWidth = 3;
     ctx.beginPath();
-    ctx.moveTo(-120, 108);
-    ctx.lineTo(VW + 120, 108);
+    ctx.moveTo(-360, 108);
+    ctx.lineTo(VW + 360, 108);
     ctx.stroke();
 
     // Curved iron ribs
@@ -2211,9 +2212,9 @@
     fg.addColorStop(0, "#1d2638");
     fg.addColorStop(1, "#0f1522");
     ctx.fillStyle = fg;
-    ctx.fillRect(-120, 520, VW + 240, 220);
+    ctx.fillRect(-360, 520, VW + 720, 260);
     ctx.fillStyle = "#d9a45b";
-    ctx.fillRect(-120, 522, VW + 240, 4);
+    ctx.fillRect(-360, 522, VW + 720, 4);
 
     // Puddle reflections under train windows
     for (let i = 0; i < 6; i++) {
@@ -2331,12 +2332,12 @@
 
     // Wainscoting & warm wooden floor planks
     ctx.fillStyle = "#33221d";
-    ctx.fillRect(-120, 415, VW + 240, 115);
+    ctx.fillRect(-360, 415, VW + 720, 115);
     ctx.fillStyle = "#241714";
-    ctx.fillRect(-120, 530, VW + 240, 210);
+    ctx.fillRect(-360, 530, VW + 720, 260);
     ctx.strokeStyle = "rgba(244,185,115,0.1)";
     ctx.lineWidth = 1.5;
-    for (let x = -40; x < VW + 120; x += 88) {
+    for (let x = -280; x < VW + 360; x += 88) {
       ctx.beginPath();
       ctx.moveTo(x, 530);
       ctx.lineTo(x + (x - 640) * 0.25, VH);
@@ -2504,11 +2505,11 @@
     // Distant serene hills
     ctx.fillStyle = lerpHex("#0e192f", "#2f334f", p);
     ctx.beginPath();
-    ctx.moveTo(-100, 395);
+    ctx.moveTo(-360, 395);
     ctx.quadraticCurveTo(220, 310, 520, 385);
-    ctx.quadraticCurveTo(860, 315, 1360, 395);
-    ctx.lineTo(1360, 440);
-    ctx.lineTo(-100, 440);
+    ctx.quadraticCurveTo(860, 315, VW + 360, 395);
+    ctx.lineTo(VW + 360, 440);
+    ctx.lineTo(-360, 440);
     ctx.closePath();
     ctx.fill();
 
@@ -2518,7 +2519,7 @@
     wg.addColorStop(0.5, lerpHex("#0e1f38", "#4e6d8f", p * 0.75));
     wg.addColorStop(1, lerpHex("#081224", "#1b334f", p * 0.6));
     ctx.fillStyle = wg;
-    ctx.fillRect(-100, 395, VW + 200, 360);
+    ctx.fillRect(-360, 395, VW + 720, 380);
 
     // Moon / Sun shimmer column on water
     const shimmerX = p > 0.45 ? 760 : 310;
@@ -2533,24 +2534,25 @@
     ctx.save();
     ctx.fillStyle = "#101b2e";
     ctx.beginPath();
-    ctx.moveTo(0, 415);
-    ctx.quadraticCurveTo(95, 395, 125, 415);
-    ctx.lineTo(0, 465);
+    ctx.moveTo(-360, 395);
+    ctx.quadraticCurveTo(25, 385, 128, 412);
+    ctx.quadraticCurveTo(60, 446, -360, 456);
     ctx.closePath();
     ctx.fill();
-    ctx.strokeStyle = "#142338";
+    ctx.strokeStyle = "#17253a";
     ctx.lineWidth = 10;
+    ctx.lineCap = "round";
     ctx.beginPath();
-    ctx.moveTo(62, 410);
-    ctx.quadraticCurveTo(75, 310, 120, 260);
+    ctx.moveTo(46, 405);
+    ctx.quadraticCurveTo(58, 305, 108, 255);
     ctx.stroke();
-    ctx.strokeStyle = lerpHex("#1a3540", "#355c59", p);
-    ctx.lineWidth = 2.4;
+    ctx.strokeStyle = lerpHex("#1d3b46", "#3d6a63", p);
+    ctx.lineWidth = 2.6;
     for (let i = 0; i < 12; i++) {
-      const sway = Math.sin(state.time * 1.1 + i) * 9;
+      const sway = Math.sin(state.time * 1.1 + i) * 8;
       ctx.beginPath();
-      ctx.moveTo(65 + i * 9, 255 + (i % 3) * 14);
-      ctx.quadraticCurveTo(60 + i * 10 + sway, 320, 56 + i * 11 + sway * 1.4, 395 + (i % 2) * 20);
+      ctx.moveTo(48 + i * 9, 252 + (i % 3) * 12);
+      ctx.quadraticCurveTo(45 + i * 10 + sway, 320, 42 + i * 11 + sway * 1.3, 386 + (i % 2) * 16);
       ctx.stroke();
     }
     ctx.restore();
@@ -2692,19 +2694,19 @@
     ctx.fillRect(118, 355, 22, 195);
     glow(130, 320, 120, "rgba(234, 180, 198, 0.38)", 0.68);
     ctx.fillStyle = "#e3a6be";
-    ctx.beginPath();
-    ctx.arc(125, 325, 58, 0, Math.PI * 2);
-    ctx.arc(88, 345, 38, 0, Math.PI * 2);
-    ctx.arc(165, 342, 42, 0, Math.PI * 2);
-    ctx.fill();
+    [[125, 325, 56], [86, 346, 38], [166, 344, 41], [128, 294, 36]].forEach(([bx, by, br]) => {
+      ctx.beginPath();
+      ctx.arc(bx, by, br, 0, Math.PI * 2);
+      ctx.fill();
+    });
 
     ctx.fillStyle = "#1c2432";
-    ctx.fillRect(-120, 530, VW + 240, 210);
+    ctx.fillRect(-360, 530, VW + 720, 260);
     ctx.strokeStyle = "rgba(126, 212, 203, 0.2)";
     ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.moveTo(-120, 530);
-    ctx.lineTo(VW + 120, 530);
+    ctx.moveTo(-360, 530);
+    ctx.lineTo(VW + 360, 530);
     ctx.stroke();
 
     // Terracotta flower pots along floor
@@ -2912,7 +2914,7 @@
     drawGear(860, 210, 115, 14, -0.11, "rgba(244, 185, 115, 0.11)");
 
     ctx.fillStyle = "#261c1c";
-    ctx.fillRect(-120, 530, VW + 240, 210);
+    ctx.fillRect(-360, 530, VW + 720, 260);
 
     // Smoothly eased brass dials
     const drawDial = (x, y, valVis, target, title, sub, col) => {
@@ -3091,17 +3093,17 @@
     ctx.strokeStyle = "rgba(255, 218, 165, 0.38)";
     ctx.lineWidth = 4;
     ctx.beginPath();
-    ctx.moveTo(-120, 492);
-    ctx.lineTo(VW + 120, 492);
+    ctx.moveTo(-360, 492);
+    ctx.lineTo(VW + 360, 492);
     ctx.stroke();
-    for (let x = -40; x < VW + 80; x += 64) {
+    for (let x = -300; x < VW + 340; x += 64) {
       ctx.beginPath();
       ctx.moveTo(x, 492);
       ctx.lineTo(x, 535);
       ctx.stroke();
     }
     ctx.fillStyle = "#192030";
-    ctx.fillRect(-120, 532, VW + 240, 220);
+    ctx.fillRect(-360, 532, VW + 720, 260);
 
     // Overhead festoon fairy lights
     drawLanternString(40, 110, 690, 175, 42, 7, "#ffd8a0");
@@ -3206,13 +3208,15 @@
     // Interactive hotspot markers
     if (state.started && state.chapter > 0 && !state.modalOpen && !state.dlg.active) {
       for (const h of getHotspots()) {
-        drawHotspotMarker(h.x, h.y, h.label, h.done, h.color || "#ffd8a0", state.hoveredId === h.id);
+        if (!h.hideMarker) {
+          drawHotspotMarker(h.x, h.y, h.label, h.done, h.color || "#ffd8a0", state.hoveredId === h.id);
+        }
       }
     }
 
     if (grainPattern) {
       ctx.fillStyle = grainPattern;
-      ctx.fillRect(-160, -160, VW + 320, VH + 320);
+      ctx.fillRect(-420, -240, VW + 840, VH + 480);
     }
 
     ctx.restore();
